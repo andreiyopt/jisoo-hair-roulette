@@ -132,30 +132,38 @@ main{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:26
 .mswitch button{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);font:700 14px var(--display);padding:8px 4px;cursor:pointer;line-height:1.15;text-wrap:balance}
 .mswitch button[aria-pressed="true"]{box-shadow:3px 3px 0 var(--ink)}
 .mswitch button:disabled{opacity:.6}
+/* desktop: stage first, opposite the machines */
+.stage{order:0}.dl-row{order:1}.settings{order:2}
 @media (max-width:700px){
-  .wrap{padding:14px 14px 28px;gap:16px}
-  header{gap:10px}
-  .logo{font-size:28px;padding:8px 14px 10px}
-  .tagline{font-size:13px}
-  .seg button,.pill{font-size:14px}
-  main{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .wrap{padding:10px 12px 24px;gap:10px}
+  header{gap:8px}
+  .logo{font-size:22px;padding:6px 12px 8px;border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
+  .tagline{display:none}
+  .seg button,.pill{font-size:13px;padding:6px 10px}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;
+    grid-template-areas:"switch switch" "stage machine" "result result" "settings settings" "dl dl" "foot foot"}
   .studio,.right{display:contents}
-  .stage{order:1;min-height:0;padding:10px 10px 4px;background-color:var(--paper)}
-  .stage svg{max-width:230px}
-  .sec-title{order:2;font-size:20px}
-  .mswitch{order:3;display:flex}
-  .machines{order:4;grid-template-columns:1fr;touch-action:pan-y}
+  .sec-title{display:none}
+  .mswitch{grid-area:switch;display:flex}
+  .mswitch button{font-size:12.5px;padding:6px 3px}
+  .stage{grid-area:stage;min-height:0;padding:6px;align-items:center}
+  .stage svg{max-width:100%}
+  .machines{grid-area:machine;grid-template-columns:1fr;touch-action:pan-y;align-content:center;border:3px solid var(--ink);border-radius:22px;background:var(--paper);padding:6px}
   .machine:not(.active){display:none}
-  .machine svg{max-width:220px}
+  .machine{gap:2px}
+  .machine svg{max-width:100%}
+  .machine .mname{display:none}
   .machine:not(:disabled):hover{transform:none}
-  .result{order:5;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}
-  .swatch{width:72px;height:72px}
-  .rname{font-size:22px}
-  .result.waiting .rname{font-size:20px}
-  .rdesc{font-size:16px}
-  .settings{order:6;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:16px;gap:14px}
-  .dl-row{order:7;justify-content:center}
-  .foot{order:8}
+  .result{grid-area:result;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+  .swatch{width:52px;height:52px;box-shadow:3px 3px 0 var(--ink)}
+  .rtext{gap:3px}
+  .base{font-size:12px}
+  .rname{font-size:18px}
+  .result.waiting .rname{font-size:17px}
+  .rdesc{font-size:14.5px;line-height:1.35}
+  .settings{grid-area:settings;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:16px;gap:14px}
+  .dl-row{grid-area:dl;justify-content:center}
+  .foot{grid-area:foot}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
