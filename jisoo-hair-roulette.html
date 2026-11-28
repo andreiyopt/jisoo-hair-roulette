@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jisoo Hair Roulette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@600;800&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFE8F0;
+  --paper:#FFFFFF;
+  --ink:#3A2440;
+  --muted:#7C6782;
+  --accent:#FF5F9E;
+  --soft:#FFF3F8;
+  --display:"Balsamiq Sans","Jua",system-ui,sans-serif;
+  --body:"Nunito","Jua",system-ui,sans-serif;
+  color-scheme:light;
+  /* layout: studio column (name, buddy, stage) | machines row + result card */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--body);
+  background-image:radial-gradient(rgba(58,36,64,.09) 1.6px,transparent 1.9px);
+  background-size:22px 22px;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 24px 32px;display:flex;flex-direction:column;gap:22px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:6px}
+.logo{
+  font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;
+  background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:10px 20px 12px;
+  box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg);align-self:flex-start;letter-spacing:.5px;
+}
+.logo span{color:var(--accent)}
+.tagline{margin:6px 0 0 6px;color:var(--muted);font-weight:800;font-size:15px}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:800;cursor:pointer;font-family:var(--display);font-size:16px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.pill{border:3px solid var(--ink);border-radius:999px;background:var(--paper);padding:8px 16px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-size:16px}
+.pill[aria-pressed="true"]{background:#FFE14D}
+.pill.install{background:var(--accent);color:#fff}
+[hidden]{display:none!important}
+
+/* main grid */
+main{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:26px;align-items:start}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink)}
+.studio{padding:20px;display:flex;flex-direction:column;gap:16px}
+.lbl{font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted);margin:0 0 6px;display:block}
+.name-in{width:100%;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font:800 20px var(--body);color:var(--ink);background:var(--soft)}
+.picker-group{display:flex;flex-direction:column;gap:6px}
+.subl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips.exo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.styles{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chips.styles .chip{font-size:11.5px;line-height:1.15;text-align:center;padding:6px 3px 7px}
+.chips.styles .chip svg{width:48px}
+.chip{border:2.5px solid var(--ink);border-radius:16px;background:var(--paper);padding:6px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px;transition:transform .15s}
+.chip svg{width:52px;height:auto;display:block}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:#FFE0EC;box-shadow:3px 3px 0 var(--ink)}
+.stage{
+  position:relative;border:3px solid var(--ink);border-radius:22px;
+  background:radial-gradient(circle at 50% 58%,#FFF6D9 0 38%,#FFD9E8 38.5% 100%);
+  display:flex;justify-content:center;align-items:center;padding:14px 10px 6px;min-height:340px;
+}
+.stage svg{width:100%;max-width:300px;height:auto;display:block}
+.dl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dl{border:3px solid var(--ink);border-radius:999px;background:var(--accent);color:#fff;padding:10px 20px;font:700 17px var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.dl:disabled{opacity:.5;cursor:not-allowed}
+.dl-status{font-size:14px;font-weight:800;color:var(--muted)}
+
+.right{display:flex;flex-direction:column;gap:22px;min-width:0}
+.sec-title{font-family:var(--display);font-weight:700;font-size:24px;margin:0}
+.machines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.machine{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .15s}
+.machine svg{width:100%;max-width:220px;height:auto;display:block}
+.machine:not(:disabled):hover{transform:translateY(-4px)}
+.machine:disabled{cursor:default}
+.machines.busy .machine:not(.spinning){opacity:.55}
+.mname{font-family:var(--display);font-weight:700;font-size:18px;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;text-align:center;box-shadow:3px 3px 0 var(--ink);text-wrap:balance}
+.go{font-weight:800;font-size:14px;color:var(--ink);border-bottom:2px dashed var(--ink);padding-bottom:1px}
+
+/* machine animation */
+.crank{transform-box:view-box}
+.spinning .crank{animation:crank 1.1s cubic-bezier(.45,0,.25,1)}
+@keyframes crank{to{transform:rotate(720deg)}}
+.spinning .dome-caps{animation:jiggle .16s linear infinite alternate}
+@keyframes jiggle{from{transform:translate(-1.6px,1px)}to{transform:translate(1.6px,-1.2px)}}
+.out{opacity:0}
+.out.drop{opacity:1}
+.out-inner{transform-box:fill-box;transform-origin:center}
+.out.drop .out-inner{animation:drop .6s cubic-bezier(.3,1.45,.5,1) both}
+@keyframes drop{0%{transform:translateY(-40px) scale(.5)}100%{transform:none}}
+.lid{transform-box:fill-box;transform-origin:left bottom;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.out.open .lid{transform:translate(-5px,-12px) rotate(-55deg)}
+.rainbow{animation:iri 1.4s linear infinite}
+@keyframes iri{to{filter:hue-rotate(360deg)}}
+
+/* stage animation */
+.hair{transform-box:fill-box;transform-origin:50% 100%}
+.stage.pop .hair{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+
+/* result */
+.result{padding:22px 24px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;align-items:center}
+.swatch{width:110px;height:110px;border-radius:50%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.swatch.rb{background:conic-gradient(#FF5FA2,#FFE14D,#5CE1A0,#4FC3F7,#9B5DE5,#FF5FA2)}
+.rtext{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.base{font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.badge{display:none;font:700 13px var(--display);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;letter-spacing:.12em;background:linear-gradient(90deg,#FF5FA2,#FFB347,#5CE1A0,#4FC3F7,#9B5DE5);background-size:200% 100%;animation:slide 2s linear infinite}
+.badge.on{display:inline-block}
+@keyframes slide{to{background-position:200% 0}}
+.rname{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.15;margin:0;text-wrap:balance}
+.rdesc{font-size:18px;font-weight:600;line-height:1.45;margin:0;max-width:62ch}
+.result.waiting .rname{font-size:24px}
+.foot{color:var(--muted);font-size:13px;font-weight:800;text-align:center;margin:0}
+
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.settings{display:flex;flex-direction:column;gap:16px}
+.mswitch{display:none;gap:6px}
+.mswitch button{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);font:700 14px var(--display);padding:8px 4px;cursor:pointer;line-height:1.15;text-wrap:balance}
+.mswitch button[aria-pressed="true"]{box-shadow:3px 3px 0 var(--ink)}
+.mswitch button:disabled{opacity:.6}
+@media (max-width:700px){
+  .wrap{padding:14px 14px 28px;gap:16px}
+  header{gap:10px}
+  .logo{font-size:28px;padding:8px 14px 10px}
+  .tagline{font-size:13px}
+  .seg button,.pill{font-size:14px}
+  main{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .studio,.right{display:contents}
+  .stage{order:1;min-height:0;padding:10px 10px 4px;background-color:var(--paper)}
+  .stage svg{max-width:230px}
+  .sec-title{order:2;font-size:20px}
+  .mswitch{order:3;display:flex}
+  .machines{order:4;grid-template-columns:1fr;touch-action:pan-y}
+  .machine:not(.active){display:none}
+  .machine svg{max-width:220px}
+  .machine:not(:disabled):hover{transform:none}
+  .result{order:5;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}
+  .swatch{width:72px;height:72px}
+  .rname{font-size:22px}
+  .result.waiting .rname{font-size:20px}
+  .rdesc{font-size:16px}
+  .settings{order:6;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:16px;gap:14px}
+  .dl-row{order:7;justify-content:center}
+  .foot{order:8}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1 class="logo"><span>Jisoo</span> Hair Roulette</h1>
+      <p class="tagline" data-i="tagline"></p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="pill" id="sound" aria-pressed="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card studio">
+      <div class="settings">
+      <div>
+        <label class="lbl" for="name" data-i="nameLabel"></label>
+        <input class="name-in" id="name" type="text" maxlength="24" autocomplete="off">
+      </div>
+      <div class="picker-group">
+        <span class="lbl" data-i="animalLabel"></span>
+        <span class="subl" data-i="classic"></span>
+        <div class="chips" id="chips-classic"></div>
+        <span class="subl" data-i="exotic"></span>
+        <div class="chips exo" id="chips-exotic"></div>
+      </div>
+      <div class="picker-group">
+        <span class="lbl" data-i="styleLabel"></span>
+        <div class="chips styles" id="chips-style"></div>
+      </div>
+      </div>
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="dl-row">
+        <button type="button" class="dl" id="dl" disabled data-i="download"></button>
+        <span class="dl-status" id="dl-status"></span>
+      </div>
+    </section>
+
+    <section class="right">
+      <h2 class="sec-title" data-i="machinesTitle"></h2>
+      <div class="mswitch" id="mswitch" role="group"></div>
+      <div class="machines" id="machines"></div>
+      <div class="card result waiting" id="result">
+        <div class="swatch" id="swatch"></div>
+        <div class="rtext">
+          <div class="rtop"><span class="badge" id="badge"></span><span class="base" id="rbase"></span></div>
+          <p class="rname" id="rname"></p>
+          <p class="rdesc" id="rdesc"></p>
+        </div>
+      </div>
+      <p class="foot" data-i="foot"></p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+const INK="#3A2440";
+const LIGHTENED="#F2E2B3";
+const RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- texts ---------- */
+const T={
+ ru:{tagline:"Генератор следующего цвета для осветлённых волос",nameLabel:"Для кого подбираем цвет",animalLabel:"Зверёк",classic:"Классика",exotic:"Экзотика",
+  machinesTitle:"Выберите автомат",spin:"Крутить",spinning:"Крутится…",waiting:"Капсула ещё не выпала",waitingDesc:"Нажмите на любой автомат.",
+  secret:"СЕКРЕТ",download:"Скачать стикер",saved:"Стикер сохранён",declined:"Сохранение отменено",unavailable:"Сохранение недоступно в этом окне",failed:"Не получилось сохранить, попробуйте ещё раз",
+  soundOn:"Звук: вкл",install:"Установить как приложение",soundOff:"Звук: выкл",foot:"Все цвета подбираются для предварительно осветлённых волос.",defaultName:"Джису",
+  machines:["Мама одобрит","Мама вздохнёт","Мама не узнает"],
+  animals:["Котик","Кролик","Щенок","Хомячок","Ящерица","Рыбка","Аксолотль"],styleLabel:"Причёска",
+  styles:["Короткая прямая","Короткая кудрявая","Каре","До груди с чёлкой","До груди без чёлки"]},
+ ko:{tagline:"탈색 모발을 위한 다음 염색 컬러 생성기",nameLabel:"누구의 컬러를 뽑을까요",animalLabel:"동물 친구",classic:"클래식",exotic:"이색 동물",
+  machinesTitle:"뽑기 기계를 고르세요",spin:"돌리기",spinning:"돌리는 중…",waiting:"아직 캡슐이 없어요",waitingDesc:"아무 기계나 눌러 보세요.",
+  secret:"시크릿",download:"스티커 저장",saved:"스티커를 저장했어요",declined:"저장을 취소했어요",unavailable:"이 창에서는 저장할 수 없어요",failed:"저장하지 못했어요. 다시 시도해 주세요",
+  soundOn:"소리: 켜짐",install:"앱으로 설치",soundOff:"소리: 꺼짐",foot:"모든 컬러는 탈색한 모발 기준이에요.",defaultName:"지수",
+  machines:["엄마가 좋아해","엄마가 한숨 쉬어","엄마는 몰라"],
+  animals:["고양이","토끼","강아지","햄스터","도마뱀","물고기","아홀로틀"],styleLabel:"헤어스타일",
+  styles:["숏컷 스트레이트","숏컷 컬","단발","앞머리 있는 긴 머리","앞머리 없는 긴 머리"]},
+ en:{tagline:"Next hair color generator for pre-lightened hair",nameLabel:"Who's getting the new color",animalLabel:"Buddy",classic:"Classic",exotic:"Exotic",
+  machinesTitle:"Pick a machine",spin:"Spin",spinning:"Spinning…",waiting:"No capsule yet",waitingDesc:"Click any machine.",
+  secret:"SECRET",download:"Download sticker",saved:"Sticker saved",declined:"Save cancelled",unavailable:"Saving isn't available in this view",failed:"Couldn't save, please try again",
+  soundOn:"Sound: on",install:"Install as app",soundOff:"Sound: off",foot:"All colors assume pre-lightened hair.",defaultName:"Jisoo",
+  machines:["Mom approves","Mom sighs","Mom won't know"],
+  animals:["Cat","Bunny","Puppy","Hamster","Lizard","Fish","Axolotl"],styleLabel:"Hairstyle",
+  styles:["Short straight","Short curly","Bob","Chest-length with bangs","Chest-length, no bangs"]}
+};
+
+/* ---------- shades: [hex, ru[base,name,desc], ko[...], en[...]] ---------- */
+const S=(hex,ru,ko,en)=>({hex,ru,ko,en});
+const SHADES=[
+ [
+  S("#F7B6C8",["Нежно-розовый","Клубничное молочко с характером","{name}, выглядит мило, но за последнюю клубничку придётся побороться."],["연핑크","성격 있는 딸기우유","{name}, 겉은 귀엽지만 마지막 딸기는 절대 양보 안 해요."],["Soft pink","Strawberry milk with attitude","{name}, looks sweet, but the last strawberry is not up for discussion."]),
+  S("#ECE9E2",["Платиновый","Снежная королева, не принимающая возражений","{name}, теперь каждое «нет» звучит как прогноз погоды на всю зиму."],["플래티넘","반박은 안 받는 눈의 여왕","{name}, 이제 '안 돼' 한마디가 겨울 내내 일기예보처럼 들려요."],["Platinum","Snow queen who accepts no objections","{name}, every “no” now sounds like the forecast for the whole winter."]),
+  S("#FFC6A5",["Персиковый","Персик, который знает себе цену","{name}, такие персики продают поштучно и только в красивой коробке."],["피치","자기 가치를 아는 복숭아","{name}, 이런 복숭아는 낱개로, 예쁜 상자에만 담아 팔아요."],["Peach","A peach that knows its worth","{name}, peaches like this are sold one at a time, in a pretty box."]),
+  S("#CDB8F0",["Лавандовый","Лавандовый раф без сахара, но с драмой","{name}, бариста уже рисует сердечко на стаканчике."],["라벤더","설탕은 빼고 드라마는 넣은 라벤더 라떼","{name}, 바리스타가 벌써 컵에 하트를 그리고 있어요."],["Lavender","Sugar-free lavender latte, extra drama","{name}, the barista is already drawing a heart on the cup."]),
+  S("#F1CE7C",["Медовый блонд","Медовый пирожок из пекарни у дома","{name}, пахнет уютом даже на остановке в час пик."],["허니 블론드","동네 빵집 꿀빵","{name}, 출근길 버스 정류장에서도 포근한 냄새가 나요."],["Honey blonde","Honey bun from the corner bakery","{name}, smells cozy even at a rush-hour bus stop."]),
+  S("#E9A99A",["Розовое золото","Украшение, которое не стыдно показать бабушке","{name}, бабушка одобрит и сразу спросит, сколько это стоило."],["로즈골드","할머니께 보여 드려도 되는 액세서리","{name}, 할머니가 칭찬하시고 바로 얼마냐고 물어보실 거예요."],["Rose gold","Jewelry you can show your grandma","{name}, grandma approves and immediately asks how much it cost."]),
+  S("#C8D2DB",["Пепельный","Облачко, которое отказалось быть тучей","{name}, даже понедельник рядом ведёт себя прилично."],["애쉬","먹구름이 되길 거부한 구름","{name}, 옆에 있으면 월요일도 얌전해져요."],["Ash","A cloud that refused to become a storm","{name}, even Monday behaves itself around this."]),
+  S("#BFE8D6",["Мятный пастельный","Мятная жвачка на первом свидании","{name}, свежо, уверенно и чуть-чуть волнительно."],["파스텔 민트","첫 데이트의 민트 껌","{name}, 상쾌하고 당당하고 살짝 두근거려요."],["Pastel mint","Mint gum on a first date","{name}, fresh, confident and just a little nervous."]),
+  S("#F6E59A",["Сливочно-жёлтый","Ванильный пудинг в отличном настроении","{name}, солнце уточняет, можно ли постоять рядом."],["버터 옐로","기분 최고인 바닐라 푸딩","{name}, 해님이 옆에 서도 되냐고 물어봐요."],["Butter yellow","Vanilla pudding in a great mood","{name}, the sun is asking if it can stand next to you."]),
+  S("#BAD7F1",["Небесно-голубой","Ясное небо после сданного экзамена","{name}, все долги закрыты, впереди только каникулы."],["스카이 블루","시험 끝난 날의 맑은 하늘","{name}, 숙제도 끝, 이제 방학만 남았어요."],["Sky blue","Clear sky after the last exam","{name}, all deadlines met, nothing ahead but vacation."])
+ ],
+ [
+  S("#4FA3E0",["Голубой","Русалка, которая случайно поступила в университет","{name}, на парах взгляд сам ищет ближайший бассейн."],["블루","어쩌다 대학에 입학한 인어","{name}, 수업 중에도 눈이 자꾸 수영장을 찾아요."],["Blue","A mermaid who accidentally got into university","{name}, eyes keep searching for the nearest pool during lectures."]),
+  S("#9B5DE5",["Фиолетовый","Главная героиня аниме с подозрительно большим бюджетом на окрашивание","{name}, где-то за кадром уже заиграл эпичный саундтрек."],["퍼플","염색 예산이 수상할 만큼 많은 애니 주인공","{name}, 화면 밖 어딘가에서 웅장한 OST가 흘러나와요."],["Purple","Anime main character with a suspiciously large hair-dye budget","{name}, somewhere off-screen an epic soundtrack just started."]),
+  S("#D7263D",["Вишнёвый","Вишня, которая пришла мстить","{name}, компот из такой вишни варить никто не рискнёт."],["체리 레드","복수하러 온 체리","{name}, 이 체리로 잼을 만들 용기는 아무에게도 없어요."],["Cherry red","A cherry out for revenge","{name}, nobody would dare turn this cherry into jam."]),
+  S("#FF5FA2",["Ярко-розовый","Жвачка, лопнувшая прямо на совещании","{name}, все сделали вид, что ничего не заметили. Заметили все."],["핫핑크","회의 중에 터진 풍선껌","{name}, 다들 못 본 척했지만 사실 다 봤어요."],["Hot pink","Bubblegum that popped mid-meeting","{name}, everyone pretended not to notice. Everyone noticed."]),
+  S("#1FA9A0",["Бирюзовый","Морская волна, которая ушла в отпуск","{name}, телефон на беззвучном, отвечает только чайка."],["청록","휴가 간 바다 물결","{name}, 휴대폰은 무음, 답장은 갈매기가 해요."],["Teal","A sea wave on vacation","{name}, phone on silent, only the seagull is taking calls."]),
+  S("#D2691E",["Медный","Лиса, которая выиграла в лотерею","{name}, хитрость была всегда, теперь появились и средства."],["코퍼","복권에 당첨된 여우","{name}, 꾀는 원래 있었고 이제 돈도 생겼어요."],["Copper","A fox who won the lottery","{name}, the cunning was always there, now there's funding too."]),
+  S("#FF7F6E",["Коралловый","Коралл, сбежавший с рифа на концерт","{name}, рыбки до сих пор ищут тебя на фанкамах."],["코랄","콘서트 보러 산호초를 탈출한 산호","{name}, 물고기들이 아직도 직캠에서 찾고 있어요."],["Coral","Coral that skipped the reef for a concert","{name}, the fish are still looking for you in fancams."]),
+  S("#A79BC8",["Сиреневый туман","Дождливый вечер с плейлистом «грущу красиво»","{name}, даже окно запотело под настроение."],["라일락 그레이","'예쁘게 우울' 플레이리스트와 비 오는 저녁","{name}, 창문까지 분위기 맞춰 김이 서렸어요."],["Lilac grey","Rainy evening with a “sad but pretty” playlist","{name}, even the window fogged up to match the mood."]),
+  S("#2F5BD3",["Сапфировый","Сапфир, который не помещается в шкатулку","{name}, ювелиры вежливо просят вернуть камень на место."],["사파이어","보석함에 안 들어가는 사파이어","{name}, 보석상이 정중하게 돌을 돌려 달래요."],["Sapphire","A sapphire too big for the jewelry box","{name}, jewelers are politely asking for the stone back."]),
+  S("#C04DD8",["Орхидея","Орхидея, которую забыли полить, а она расцвела назло","{name}, это ответ всем, кто сомневался."],["오키드","물 안 줬더니 오기로 핀 난초","{name}, 의심했던 모두에게 주는 대답이에요."],["Orchid","An orchid nobody watered that bloomed out of spite","{name}, consider this a reply to every doubter."])
+ ],
+ [
+  S("#3DBE5A",["Зелёный","Матча вышла из-под контроля","{name}, бариста больше не отвечает за последствия."],["그린","통제 불능 말차","{name}, 바리스타는 이제 책임질 수 없대요."],["Green","Matcha got out of control","{name}, the barista is no longer responsible for the consequences."]),
+  S("#E8F51E",["Неоново-жёлтый","Маркер, которым выделили всю книгу","{name}, теперь важным считается абсолютно всё."],["네온 옐로","책 전체를 칠해 버린 형광펜","{name}, 이제 모든 게 다 중요해요."],["Neon yellow","A highlighter that marked the whole book","{name}, now absolutely everything is important."]),
+  S("#9EF01A",["Кислотный лайм","Лимонад из секретной лаборатории","{name}, в темноте теперь можно читать без лампы."],["애시드 라임","비밀 연구소 레모네이드","{name}, 이제 어두운 데서도 불 없이 책을 읽을 수 있어요."],["Acid lime","Lemonade from a secret lab","{name}, reading in the dark no longer requires a lamp."]),
+  S("#FF6B00",["Неоново-оранжевый","Дорожный конус на неделе моды","{name}, машины объезжают с уважением."],["네온 오렌지","패션위크에 선 라바콘","{name}, 차들이 공손하게 피해 가요."],["Neon orange","A traffic cone at fashion week","{name}, cars now drive around you respectfully."]),
+  S("#00B4FF",["Электрик","Короткое замыкание в хорошем смысле","{name}, рядом даже вайфай ловит лучше."],["일렉트릭 블루","좋은 의미의 합선","{name}, 옆에 있으면 와이파이도 더 잘 터져요."],["Electric blue","A short circuit, in a good way","{name}, the wifi gets better just standing nearby."]),
+  S("#232A72",["Полночный синий","Полночь, которая не собирается спать","{name}, в три часа ночи приходят самые гениальные идеи."],["미드나잇 블루","잘 생각이 없는 자정","{name}, 새벽 3시에 제일 천재적인 아이디어가 떠올라요."],["Midnight blue","Midnight with no plans to sleep","{name}, the most brilliant ideas arrive at 3 a.m."]),
+  S("#FF1E3C",["Алый","Пожарная тревога на дискотеке","{name}, эвакуируются все, но танцуя."],["스칼렛","클럽에 울린 화재경보","{name}, 다들 대피하는데 춤추면서 나가요."],["Scarlet","A fire alarm at the disco","{name}, everyone evacuates, but dancing."]),
+  S("#6A00F4",["Ультрафиолет","Сигнал инопланетянам: «Мы здесь»","{name}, НЛО уже паркуется во дворе."],["울트라 바이올렛","외계인에게 보내는 신호: '여기 있어요'","{name}, UFO가 벌써 마당에 주차 중이에요."],["Ultraviolet","A signal to aliens: “We're here”","{name}, a UFO is already parking in the yard."]),
+  S("#FF00A8",["Фуксия","Фламинго, которое сдало на права","{name}, стоит на одной ноге, но паркуется идеально."],["푸시아","운전면허 딴 플라밍고","{name}, 한 발로 서 있어도 주차는 완벽해요."],["Fuchsia","A flamingo that passed its driving test","{name}, stands on one leg, parks perfectly."]),
+  S("#00F5D4",["Неоновая мята","Зубная паста с амбициями","{name}, улыбку теперь видно из космоса."],["네온 민트","야망 있는 치약","{name}, 이제 우주에서도 미소가 보여요."],["Neon mint","Toothpaste with ambitions","{name}, your smile is now visible from space."])
+ ]
+];
+const SECRETS=[
+ {type:"split",c:["#FF8FC1","#6EC6FF"],ru:["Розовый + голубой, пополам","Сахарная вата, которая спорит сама с собой","{name}, левая сторона за клубнику, правая за чернику, мира не будет."],ko:["핑크 + 블루, 반반","스스로와 말싸움 중인 솜사탕","{name}, 왼쪽은 딸기 편, 오른쪽은 블루베리 편. 평화는 없어요."],en:["Pink + blue, split","Cotton candy arguing with itself","{name}, left side is team strawberry, right side is team blueberry. Peace is not coming."]},
+ {type:"ombre",c:["#7B2FF7","#FF9F1C"],ru:["Фиолетовый → оранжевый, омбре","Закат, который опоздал на свидание","{name}, опоздание засчитано, зато как красиво."],ko:["퍼플 → 오렌지, 옴브레","데이트에 늦은 노을","{name}, 지각은 맞는데 너무 예뻐서 용서돼요."],en:["Purple → orange, ombre","A sunset that was late for a date","{name}, late, yes, but look how pretty."]},
+ {type:"stripes",c:["#FF5FA2","#FFE14D","#4FC3F7"],ru:["Розовый, жёлтый, голубой, пряди","Леденец, сбежавший из кондитерской","{name}, кондитер уже развесил объявления о розыске."],ko:["핑크·옐로·블루, 브릿지","사탕 가게를 탈출한 막대사탕","{name}, 사탕 가게 사장님이 벌써 현상수배 전단을 붙였어요."],en:["Pink, yellow, blue streaks","A lollipop that escaped the candy shop","{name}, the candy maker has already put up wanted posters."]},
+ {type:"tips",c:["#1E1B2E","#39FF14"],ru:["Чёрный + неоново-зелёные кончики","Кот-хакер в режиме невидимки","{name}, система взломана, гардероб в панике."],ko:["블랙 + 네온 그린 끝 염색","투명 모드 해커 고양이","{name}, 시스템 해킹 완료, 옷장은 패닉 상태예요."],en:["Black + neon green tips","Hacker cat in stealth mode","{name}, system breached, wardrobe in panic."]},
+ {type:"galaxy",c:["#1B1446","#FF6EC7","#7FDBFF"],ru:["Тёмно-синий с розовыми и голубыми звёздами","Галактика, сбежавшая из планетария","{name}, астрономы срочно переписывают карты звёздного неба."],ko:["딥 네이비 + 핑크·블루 별","천문관을 탈출한 은하수","{name}, 천문학자들이 급하게 별자리 지도를 고치고 있어요."],en:["Deep navy with pink and blue stars","A galaxy that escaped the planetarium","{name}, astronomers are urgently redrawing the star charts."]}
+];
+const SECRET_CHANCE=0.05;
+const MACHINE_COLORS=["#FFB8CF","#A9D8FF","#C8F45A"];
+const ANIMALS=["cat","bunny","puppy","hamster","lizard","fish","axolotl"];
+const ANIMAL_COL={cat:"#FFFFFF",bunny:"#FFF6EE",puppy:"#F3D2A8",hamster:"#F6C27E",lizard:"#9FD67A",fish:"#FFB35C",axolotl:"#FFC4D8"};
+const EMOTIONS=["delight","shock","embarrassed"];
+
+/* ---------- state ---------- */
+const state={lang:"ru",nameEdited:false,animal:"cat",style:"longPart",mi:0,hair:{type:"solid",c:[LIGHTENED]},emotion:"idle",result:null,busy:false,sound:false};
+let uidN=0;const uid=()=>"u"+(++uidN);
+
+/* ---------- drawing ---------- */
+const STYLES=["shortStraight","shortCurly","bob","longBangs","longPart"];
+const STYLE_Y={shortStraight:[46,136],shortCurly:[34,146],bob:[46,180],longBangs:[46,214],longPart:[46,214]};
+const HAIR_PATHS={
+  shortStraight:"M34,136 C26,74 64,46 100,46 C136,46 174,74 166,136 C160,122 154,110 148,104 C140,116 126,118 118,106 C110,118 90,118 82,106 C74,118 60,116 52,104 C46,112 40,124 34,136 Z",
+  bob:"M28,180 C20,110 48,46 100,46 C152,46 180,110 172,180 Q160,186 148,180 C150,150 148,124 140,108 L60,108 C52,124 50,150 52,180 Q40,186 28,180 Z",
+  longBangs:"M26,214 C18,120 46,46 100,46 C154,46 182,120 174,214 L166,206 L158,214 L150,206 C150,168 148,128 140,108 L60,108 C52,128 50,168 50,206 L42,214 L34,206 Z",
+  longPart:"M26,214 C18,120 46,46 100,46 C154,46 182,120 174,214 L166,206 L158,214 L150,206 C152,160 148,112 118,72 Q106,60 100,66 Q94,60 82,72 C52,112 48,160 50,206 L42,214 L34,206 Z"
+};
+function hairShape(style,fill){
+  const hl=`<path d="M66,72 Q100,52 134,72" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>`;
+  if(style==="shortCurly"){
+    const cs=[];
+    for(let a=165;a<=375;a+=21){const r=a*Math.PI/180;cs.push([100+60*Math.cos(r),112+60*Math.sin(r),18])}
+    [[64,100],[83,104],[100,105],[117,104],[136,100]].forEach(p=>cs.push([p[0],p[1],14]));
+    const outline=cs.map(c=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${c[2]}" fill="${fill}" stroke="${INK}" stroke-width="8"/>`).join("");
+    const top=cs.map(c=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${c[2]}" fill="${fill}"/>`).join("");
+    return `<g class="hair">${outline}<ellipse cx="100" cy="92" rx="54" ry="40" fill="${fill}"/>${top}</g>`;
+  }
+  return `<g class="hair"><path d="${HAIR_PATHS[style]}" fill="${fill}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${hl}</g>`;
+}
+function hairPaint(id,h,style){
+  const c=h.c,y=STYLE_Y[style]||[46,214];
+  if(h.type==="solid")return{defs:"",fill:c[0]};
+  let d="";
+  if(h.type==="split")d=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="26" x2="174" y1="0" y2="0"><stop offset=".5" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/></linearGradient>`;
+  if(h.type==="ombre")d=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y[0]}" y2="${y[1]}"><stop offset=".2" stop-color="${c[0]}"/><stop offset=".9" stop-color="${c[1]}"/></linearGradient>`;
+  if(h.type==="tips")d=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y[0]}" y2="${y[1]}"><stop offset=".68" stop-color="${c[0]}"/><stop offset=".68" stop-color="${c[1]}"/></linearGradient>`;
+  if(h.type==="stripes")d=`<pattern id="${id}" patternUnits="userSpaceOnUse" width="27" height="12" patternTransform="rotate(14)"><rect width="9" height="12" fill="${c[0]}"/><rect x="9" width="9" height="12" fill="${c[1]}"/><rect x="18" width="9" height="12" fill="${c[2]}"/></pattern>`;
+  if(h.type==="galaxy")d=`<pattern id="${id}" patternUnits="userSpaceOnUse" width="36" height="36"><rect width="36" height="36" fill="${c[0]}"/><circle cx="8" cy="9" r="3.2" fill="${c[1]}"/><circle cx="26" cy="22" r="2.8" fill="${c[2]}"/><circle cx="18" cy="31" r="1.5" fill="#fff"/><circle cx="30" cy="6" r="1.3" fill="#fff"/><circle cx="4" cy="26" r="1" fill="#fff"/></pattern>`;
+  return{defs:d,fill:`url(#${id})`};
+}
+function face(em){
+  const s=`stroke="${INK}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  const blush=(o,rx)=>`<ellipse cx="62" cy="155" rx="${rx||10}" ry="6" fill="#FF8FAB" opacity="${o}"/><ellipse cx="138" cy="155" rx="${rx||10}" ry="6" fill="#FF8FAB" opacity="${o}"/>`;
+  if(em==="closed")return blush(.55)+`<path d="M70,131 L84,138 L70,145" ${s} stroke-width="4"/><path d="M130,131 L116,138 L130,145" ${s} stroke-width="4"/><path d="M93,158 Q100,153 107,158" ${s} stroke-width="3"/>`;
+  if(em==="delight")return blush(.8,12)+`<ellipse cx="78" cy="137" rx="9" ry="11" fill="${INK}"/><ellipse cx="122" cy="137" rx="9" ry="11" fill="${INK}"/><circle cx="75" cy="132" r="3.6" fill="#fff"/><circle cx="119" cy="132" r="3.6" fill="#fff"/><circle cx="81" cy="142" r="1.8" fill="#fff"/><circle cx="125" cy="142" r="1.8" fill="#fff"/><path d="M87,152 Q100,173 113,152 Z" fill="#8E2F45" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="100" cy="163" rx="6" ry="3.6" fill="#FF8FAB"/>`;
+  if(em==="shock")return blush(.3)+`<circle cx="78" cy="138" r="11" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="122" cy="138" r="11" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="78" cy="138" r="3.6" fill="${INK}"/><circle cx="122" cy="138" r="3.6" fill="${INK}"/><ellipse cx="100" cy="161" rx="6" ry="8" fill="#8E2F45" stroke="${INK}" stroke-width="3"/>`;
+  if(em==="embarrassed")return blush(.95,13)+`<path d="M53,151 l-4,8 M60,151 l-4,8 M67,151 l-4,8 M137,151 l-4,8 M144,151 l-4,8 M151,151 l-4,8" stroke="#E0577A" stroke-width="2" stroke-linecap="round"/><ellipse cx="83" cy="139" rx="4.5" ry="6.5" fill="${INK}"/><ellipse cx="127" cy="139" rx="4.5" ry="6.5" fill="${INK}"/><path d="M87,158 q3,-4 6.5,0 q3,4 6.5,0 q3,-4 6.5,0 q3,4 6.5,0" ${s} stroke-width="3"/>`;
+  return blush(.55)+`<ellipse cx="78" cy="138" rx="7" ry="9" fill="${INK}"/><ellipse cx="122" cy="138" rx="7" ry="9" fill="${INK}"/><circle cx="75.5" cy="134.5" r="2.6" fill="#fff"/><circle cx="119.5" cy="134.5" r="2.6" fill="#fff"/><path d="M91,156 Q95.5,161 100,156 Q104.5,161 109,156" ${s} stroke-width="3"/>`;
+}
+function animalParts(a){
+  const col=ANIMAL_COL[a],st=`stroke="${INK}" stroke-width="4" stroke-linejoin="round"`;
+  let back="",mid="",extra="",front="",body=true;
+  if(a==="cat"){
+    back=`<path d="M42,98 L48,26 L92,64 Z" fill="${col}" ${st}/><path d="M53,84 L56,42 L80,64 Z" fill="#FFB3C7"/><path d="M158,98 L152,26 L108,64 Z" fill="${col}" ${st}/><path d="M147,84 L144,42 L120,64 Z" fill="#FFB3C7"/>`;
+    extra=`<path d="M96,146 L104,146 L100,151 Z" fill="#FF8FAB" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+    front=`<path d="M56,146 L32,140 M56,153 L32,158 M144,146 L168,140 M144,153 L168,158" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }
+  if(a==="bunny"){
+    back=`<g transform="rotate(-10 76 24)"><ellipse cx="76" cy="24" rx="15" ry="44" fill="${col}" ${st}/><ellipse cx="76" cy="26" rx="7" ry="30" fill="#FFB3C7"/></g><g transform="rotate(10 124 24)"><ellipse cx="124" cy="24" rx="15" ry="44" fill="${col}" ${st}/><ellipse cx="124" cy="26" rx="7" ry="30" fill="#FFB3C7"/></g>`;
+    extra=`<ellipse cx="100" cy="148" rx="4.5" ry="3.2" fill="#FF8FAB"/>`;
+  }
+  if(a==="puppy"){
+    front=`<ellipse cx="38" cy="122" rx="18" ry="36" transform="rotate(18 38 122)" fill="#C98F5A" ${st}/><ellipse cx="162" cy="122" rx="18" ry="36" transform="rotate(-18 162 122)" fill="#C98F5A" ${st}/>`;
+    extra=`<ellipse cx="100" cy="147" rx="7" ry="5" fill="${INK}"/><circle cx="98" cy="145.5" r="1.6" fill="#fff"/>`;
+  }
+  if(a==="hamster"){
+    back=`<circle cx="52" cy="72" r="18" fill="${col}" ${st}/><circle cx="52" cy="72" r="9" fill="#FFB3C7"/><circle cx="148" cy="72" r="18" fill="${col}" ${st}/><circle cx="148" cy="72" r="9" fill="#FFB3C7"/>`;
+    mid=`<ellipse cx="64" cy="158" rx="20" ry="14" fill="#FFF4E4"/><ellipse cx="136" cy="158" rx="20" ry="14" fill="#FFF4E4"/>`;
+    extra=`<ellipse cx="100" cy="148" rx="4" ry="3" fill="#FF8FAB"/>`;
+  }
+  if(a==="lizard"){
+    back=`<path d="M128,206 C178,214 198,186 188,160 C182,146 164,148 166,162" fill="none" stroke="${INK}" stroke-width="24" stroke-linecap="round"/><path d="M128,206 C178,214 198,186 188,160 C182,146 164,148 166,162" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round"/>`;
+    mid=`<circle cx="56" cy="128" r="5" fill="#7DBB5A"/><circle cx="148" cy="124" r="4" fill="#7DBB5A"/><circle cx="142" cy="172" r="3.5" fill="#7DBB5A"/>`;
+    extra=`<circle cx="94" cy="148" r="1.9" fill="${INK}"/><circle cx="106" cy="148" r="1.9" fill="${INK}"/>`;
+  }
+  if(a==="fish"){
+    body=false;
+    back=`<path d="M152,128 C176,104 200,96 206,106 C198,128 198,150 206,174 C200,186 176,178 152,154 Z" fill="#FF8A3D" ${st}/>`;
+    front=`<path d="M56,170 C36,178 32,198 50,202 C60,194 66,184 70,174 Z" fill="#FF8A3D" ${st}/>`;
+    mid=`<path d="M80,176 q8,6 16,0 M100,180 q8,6 16,0 M120,176 q8,6 16,0" fill="none" stroke="#E0782F" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  if(a==="axolotl"){
+    const g=(cx,cy,r)=>`<ellipse cx="${cx}" cy="${cy}" rx="18" ry="7" transform="rotate(${r} ${cx} ${cy})" fill="#FF8FB4" stroke="${INK}" stroke-width="3"/>`;
+    back=g(26,96,-35)+g(18,122,0)+g(28,148,35)+g(174,96,35)+g(182,122,0)+g(172,148,-35);
+  }
+  return{col,back,mid,extra,front,body,st};
+}
+function animalSVG(o){
+  const style=o.style||state.style,id=o.uid||uid(),p=animalParts(o.animal),hp=hairPaint("h"+id,o.hair,style);
+  const w=o.width?`width="${o.width}" height="${Math.round(o.width*290/220)}"`:"";
+  const bodySvg=p.body?`<ellipse cx="100" cy="198" rx="42" ry="26" fill="${p.col}" ${p.st}/><ellipse cx="80" cy="218" rx="11" ry="7" fill="${p.col}" ${p.st}/><ellipse cx="120" cy="218" rx="11" ry="7" fill="${p.col}" ${p.st}/>`:"";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -40 220 290" ${w} role="img" aria-label="${o.label||""}">
+<defs>${hp.defs}<filter id="f${id}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${o.thin?4:7}" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feOffset in="d" dy="${o.thin?3:6}" result="o"/><feFlood flood-color="${INK}" flood-opacity=".18"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#f${id})">${p.back}${bodySvg}<circle cx="100" cy="122" r="64" fill="${p.col}" ${p.st}/>${p.mid}${p.extra}${face(o.emotion)}${hairShape(style,hp.fill)}${p.front}</g></svg>`;
+}
+function capsule(x,y,color,r){
+  r=r||13;
+  return `<g><path d="M${x-r},${y} A${r},${r} 0 0 1 ${x+r},${y} Z" fill="${color}"/><path d="M${x-r},${y} A${r},${r} 0 0 0 ${x+r},${y} Z" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M${x-r},${y} H${x+r}" stroke="${INK}" stroke-width="2"/></g>`;
+}
+const CAP_POS=[[60,122],[88,130],[116,128],[142,118],[72,98],[100,104],[128,96],[56,76],[84,74],[114,72],[142,78],[98,50],[70,52],[128,52]];
+function machineSVG(i){
+  const col=MACHINE_COLORS[i],sh=SHADES[i];
+  const caps=CAP_POS.map((p,k)=>capsule(p[0],p[1],sh[k%sh.length].hex)).join("");
+  return `<svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><clipPath id="dome${i}"><circle cx="100" cy="96" r="75"/></clipPath>
+<linearGradient id="rb${i}" x1="0" x2="1"><stop offset="0" stop-color="#FF5FA2"/><stop offset=".3" stop-color="#FFE14D"/><stop offset=".55" stop-color="#5CE1A0"/><stop offset=".8" stop-color="#4FC3F7"/><stop offset="1" stop-color="#9B5DE5"/></linearGradient></defs>
+<rect x="84" y="10" width="32" height="14" rx="5" fill="${col}" stroke="${INK}" stroke-width="4"/>
+<circle cx="100" cy="96" r="78" fill="#F4FBFF" stroke="${INK}" stroke-width="4"/>
+<g clip-path="url(#dome${i})"><g class="dome-caps">${caps}</g></g>
+<path d="M44,62 Q58,34 88,26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+<rect x="38" y="158" width="124" height="16" rx="6" fill="${col}" stroke="${INK}" stroke-width="4"/>
+<rect x="22" y="170" width="156" height="114" rx="20" fill="${col}" stroke="${INK}" stroke-width="4"/>
+<rect x="34" y="184" width="58" height="26" rx="7" fill="#fff" stroke="${INK}" stroke-width="3"/>
+<rect x="58" y="190" width="10" height="14" rx="3" fill="${INK}"/>
+<rect x="110" y="236" width="54" height="38" rx="11" fill="${INK}"/>
+<rect x="116" y="242" width="42" height="10" rx="5" fill="#fff" opacity=".25"/>
+<g class="crank" style="transform-origin:62px 246px"><circle cx="62" cy="246" r="23" fill="#fff" stroke="${INK}" stroke-width="4"/><rect x="40" y="241" width="44" height="10" rx="5" fill="${col}" stroke="${INK}" stroke-width="3"/><circle cx="62" cy="246" r="5" fill="${INK}"/></g>
+<g class="out" id="out${i}" transform="translate(137 262)"><g class="out-inner">
+<path d="M-16,0 A16,16 0 0 0 16,0 Z" fill="#fff" stroke="${INK}" stroke-width="3"/>
+<ellipse class="goo" cx="0" cy="2" rx="10" ry="6" fill="#fff"/>
+<g class="lid"><path class="lid-skin" d="M-16,0 A16,16 0 0 1 16,0 Z" fill="${col}" stroke="${INK}" stroke-width="3"/></g>
+</g></g>
+</svg>`;
+}
+
+/* ---------- sound ---------- */
+let actx=null;
+function tone(freq,dur,type,vol,when){
+  if(!state.sound||!actx)return;
+  const t=actx.currentTime+(when||0),o=actx.createOscillator(),g=actx.createGain();
+  o.type=type||"triangle";o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+0.02);
+}
+const sClick=()=>tone(520+Math.random()*80,0.05,"square",0.04);
+const sDrop=()=>{tone(180,0.12,"sine",0.18);tone(140,0.1,"sine",0.12,0.12)};
+const sTada=()=>[523,659,784,1047].forEach((f,k)=>tone(f,0.25,"triangle",0.12,k*0.09));
+
+/* ---------- ui ---------- */
+const $=s=>document.querySelector(s);
+const nameIn=$("#name"),stage=$("#stage"),machinesEl=$("#machines");
+const t=k=>T[state.lang][k];
+function currentName(){return nameIn.value.trim()||t("defaultName")}
+
+function renderChips(){
+  const tx=T[state.lang];
+  [["#chips-classic",ANIMALS.slice(0,4),0],["#chips-exotic",ANIMALS.slice(4),4]].forEach(([sel,list,off])=>{
+    const el=$(sel);el.innerHTML="";
+    list.forEach((a,k)=>{
+      const b=document.createElement("button");b.type="button";b.className="chip";
+      b.setAttribute("aria-pressed",String(state.animal===a));
+      b.innerHTML=animalSVG({animal:a,hair:{type:"solid",c:[LIGHTENED]},emotion:"idle",thin:true});
+      const s=document.createElement("span");s.textContent=tx.animals[off+k];b.appendChild(s);
+      b.addEventListener("click",()=>{if(state.busy)return;state.animal=a;renderChips();renderStage(false)});
+      el.appendChild(b);
+    });
+  });
+  const se=$("#chips-style");se.innerHTML="";
+  STYLES.forEach((st,k)=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";
+    b.setAttribute("aria-pressed",String(state.style===st));
+    b.innerHTML=animalSVG({animal:state.animal,hair:state.hair,emotion:"idle",style:st,thin:true});
+    const s=document.createElement("span");s.textContent=tx.styles[k];b.appendChild(s);
+    b.addEventListener("click",()=>{if(state.busy)return;state.style=st;renderChips();renderStage(false)});
+    se.appendChild(b);
+  });
+}
+function renderStage(pop){
+  stage.classList.remove("pop");
+  const label=T[state.lang].animals[ANIMALS.indexOf(state.animal)];
+  stage.innerHTML=animalSVG({animal:state.animal,hair:state.hair,emotion:state.emotion,label});
+  if(pop){void stage.offsetWidth;stage.classList.add("pop")}
+}
+function renderMachines(){
+  machinesEl.innerHTML="";
+  T[state.lang].machines.forEach((n,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="machine"+(i===state.mi?" active":"");b.dataset.i=i;
+    b.innerHTML=machineSVG(i);
+    const nm=document.createElement("span");nm.className="mname";nm.style.background=MACHINE_COLORS[i];nm.textContent=n;
+    const go=document.createElement("span");go.className="go";go.textContent=t("spin");
+    b.append(nm,go);b.addEventListener("click",()=>spin(i));
+    machinesEl.appendChild(b);
+  });
+}
+function renderSwitch(){
+  const sw=$("#mswitch");sw.innerHTML="";
+  T[state.lang].machines.forEach((n,i)=>{
+    const b=document.createElement("button");b.type="button";b.textContent=n;
+    b.setAttribute("aria-pressed",String(i===state.mi));
+    if(i===state.mi)b.style.background=MACHINE_COLORS[i];
+    b.disabled=state.busy;
+    b.addEventListener("click",()=>setMachine(i));
+    sw.appendChild(b);
+  });
+}
+function setMachine(i){
+  if(state.busy||i<0||i>2)return;
+  state.mi=i;
+  machinesEl.querySelectorAll(".machine").forEach(b=>b.classList.toggle("active",+b.dataset.i===i));
+  renderSwitch();
+}
+let tx0=null,ty0=null;
+machinesEl.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+machinesEl.addEventListener("touchend",e=>{
+  if(tx0===null)return;
+  const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){
+    e.preventDefault();
+    setMachine(state.mi+(dx<0?1:-1));
+  }
+});
+function swatchCSS(h){
+  const c=h.c;
+  if(h.type==="solid")return c[0];
+  if(h.type==="split")return`linear-gradient(90deg,${c[0]} 50%,${c[1]} 50%)`;
+  if(h.type==="ombre")return`linear-gradient(180deg,${c[0]} 15%,${c[1]} 90%)`;
+  if(h.type==="tips")return`linear-gradient(180deg,${c[0]} 66%,${c[1]} 66%)`;
+  if(h.type==="stripes")return`repeating-linear-gradient(100deg,${c[0]} 0 10px,${c[1]} 10px 20px,${c[2]} 20px 30px)`;
+  if(h.type==="galaxy")return`radial-gradient(circle at 30% 30%,${c[1]} 0 4px,transparent 5px),radial-gradient(circle at 68% 58%,${c[2]} 0 4px,transparent 5px),radial-gradient(circle at 45% 78%,#fff 0 2px,transparent 3px),radial-gradient(circle at 75% 25%,#fff 0 1.5px,transparent 2.5px),${c[0]}`;
+}
+function renderResult(){
+  const card=$("#result"),sw=$("#swatch"),r=state.result;
+  $("#badge").textContent=t("secret");
+  if(!r){
+    card.classList.add("waiting");sw.style.background=LIGHTENED;$("#badge").classList.remove("on");
+    $("#rbase").textContent="";$("#rname").textContent=t("waiting");$("#rdesc").textContent=t("waitingDesc");return;
+  }
+  card.classList.remove("waiting");
+  const e=r.secret?SECRETS[r.idx]:SHADES[r.m][r.idx],tx=e[state.lang];
+  sw.style.background=swatchCSS(state.hair);
+  $("#badge").classList.toggle("on",!!r.secret);
+  $("#rbase").textContent=tx[0];
+  $("#rname").textContent="«"+tx[1]+"»";
+  if(state.lang==="en")$("#rname").textContent="“"+tx[1]+"”";
+  if(state.lang==="ko")$("#rname").textContent="‘"+tx[1]+"’";
+  $("#rdesc").textContent=tx[2].replace("{name}",currentName());
+}
+function applyLang(){
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===state.lang)));
+  $("#sound").textContent=state.sound?t("soundOn"):t("soundOff");
+  if(!state.nameEdited)nameIn.value=t("defaultName");
+  nameIn.placeholder=t("defaultName");
+  $("#dl-status").textContent=dlNote?t(dlNote):"";
+  renderChips();renderMachines();renderSwitch();renderStage(false);renderResult();
+}
+
+/* ---------- spin ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,80):ms));
+let last={m:-1,idx:-1};
+async function spin(i){
+  if(state.busy)return;
+  state.busy=true;machinesEl.classList.add("busy");
+  machinesEl.querySelectorAll(".machine").forEach(b=>b.disabled=true);
+  renderSwitch();
+  const m=machinesEl.querySelector(`.machine[data-i="${i}"]`);
+  m.querySelector(".go").textContent=t("spinning");
+  const out=m.querySelector(".out"),lidSkin=out.querySelector(".lid-skin"),goo=out.querySelector(".goo");
+  out.classList.remove("drop","open");lidSkin.classList.remove("rainbow");
+  state.emotion="closed";renderStage(false);
+  m.classList.add("spinning");
+  const clicker=setInterval(sClick,110);
+  await wait(1100);
+  clearInterval(clicker);
+  const secret=i===2&&Math.random()<SECRET_CHANCE;
+  let idx;
+  if(secret){idx=Math.floor(Math.random()*SECRETS.length)}
+  else{do{idx=Math.floor(Math.random()*SHADES[i].length)}while(last.m===i&&idx===last.idx&&SHADES[i].length>1)}
+  last={m:i,idx};
+  const hair=secret?{type:SECRETS[idx].type,c:SECRETS[idx].c}:{type:"solid",c:[SHADES[i][idx].hex]};
+  lidSkin.setAttribute("fill",secret?`url(#rb${i})`:MACHINE_COLORS[i]);
+  if(secret)lidSkin.classList.add("rainbow");
+  goo.setAttribute("fill",hair.c[0]);
+  void out.getBoundingClientRect();
+  out.classList.add("drop");sDrop();
+  await wait(650);
+  out.classList.add("open");
+  await wait(380);
+  m.classList.remove("spinning");
+  state.hair=hair;state.result={m:i,idx,secret};
+  state.emotion=EMOTIONS[Math.floor(Math.random()*EMOTIONS.length)];
+  renderStage(true);renderResult();renderChips();sTada();
+  m.querySelector(".go").textContent=t("spin");
+  machinesEl.querySelectorAll(".machine").forEach(b=>b.disabled=false);
+  machinesEl.classList.remove("busy");state.busy=false;renderSwitch();
+}
+
+/* ---------- sticker download ---------- */
+let dlNote="";
+const dlBtn=$("#dl");
+function setNote(k){dlNote=k;$("#dl-status").textContent=k?t(k):""}
+dlBtn.disabled=false;
+async function stickerBlob(){
+  const W=1000,H=Math.round(1000*290/220);
+  const svg=animalSVG({animal:state.animal,hair:state.hair,emotion:state.emotion,width:W});
+  const img=new Image();
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  await img.decode();
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  cv.getContext("2d").drawImage(img,0,0,W,H);
+  return await new Promise(r=>cv.toBlob(r,"image/png"));
+}
+dlBtn.addEventListener("click",async()=>{
+  setNote("");
+  try{
+    const blob=await stickerBlob();
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=`hair-roulette-${state.animal}.png`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    setNote("saved");
+  }catch(e){setNote("failed")}
+});
+
+/* ---------- events ---------- */
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
+  if(state.busy)return;
+  const defaults=Object.values(T).map(x=>x.defaultName);
+  if(defaults.includes(nameIn.value.trim())||!nameIn.value.trim())state.nameEdited=false;
+  state.lang=b.dataset.lang;applyLang();
+}));
+nameIn.addEventListener("input",()=>{state.nameEdited=nameIn.value.trim()!=="";renderResult()});
+$("#sound").addEventListener("click",()=>{
+  state.sound=!state.sound;
+  if(state.sound&&!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){actx=null}}
+  if(actx&&actx.state==="suspended")actx.resume().catch(()=>{});
+  $("#sound").setAttribute("aria-pressed",String(state.sound));
+  $("#sound").textContent=state.sound?t("soundOn"):t("soundOff");
+});
+
+applyLang();
+
+})();
+</script>
+</body>
+</html>
